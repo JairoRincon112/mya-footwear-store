@@ -96,3 +96,18 @@ Las herramientas están instaladas como dependencias de desarrollo y versionadas
    - 0 errores en PHPStan, PSR-12 y ESLint;
    - duplicidad por debajo del 1 %.
 5. **Documentar cada cambio importante en `docs/`.** Así el historial técnico queda junto al código y versionado con Git.
+
+## 6. Mantenimiento realizado después de la evaluación
+
+**Mejoras del panel (perfectivo, noviembre de 2026).** Cambios pedidos en la revisión del prototipo, aplicando las recomendaciones anteriores:
+
+| Cambio | Detalle |
+|---|---|
+| Contacto | Las tarjetas de canales miden lo mismo que el formulario y se apilan en el celular |
+| Resumen del panel | Dividido en tareas del día (con semáforo y qué hacer), cuatro bloques (ventas, cartera, inventario, trazabilidad), actividad reciente y una guía para leerlo |
+| Reportes | Cuatro pestañas con explicación en lenguaje sencillo y periodo de 7, 30 o 90 días. Gráficas interactivas: un clic en una marca, modelo, talla, color, ciudad o día filtra todo el tablero |
+| Cartera | Lo cobrado, lo que falta por cobrar (y hace cuánto) y lo anulado; intentos de pago con Wompi y devoluciones |
+| Trazabilidad | Nueva ruta `GET /api/reportes/trazabilidad`: une pedidos, pagos, movimientos de inventario y devoluciones en una línea de tiempo con quién, qué, cuándo y qué pedido. No cambia la base de datos |
+| Diseño adaptable | Revisado sin desbordes en celular (360 px), tableta (768 px) y computador |
+
+**Calidad del cambio.** Se respetaron los umbrales del punto 5: las funciones nuevas tienen complejidad menor a 10, los archivos Vue nuevos tienen menos de 500 líneas (Reportes se dividió en un componente por sección y tres gráficas reutilizables), PHPStan y ESLint quedan en 0 errores y no aparecen advertencias nuevas. Se agregaron 15 pruebas: la API pasa a 49 rutas y el proyecto a **92 pruebas automatizadas** (56 PHPUnit + 36 Vitest), todas aprobadas.

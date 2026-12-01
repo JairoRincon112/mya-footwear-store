@@ -179,7 +179,8 @@ El stock de cada variante siempre es igual a la suma de sus movimientos de inven
 | PATCH | `/api/usuarios/{id}/activo` | Admin |
 | GET | `/api/contacto?leido=0\|1&pagina=` | Admin, vendedor |
 | PATCH | `/api/contacto/{id}/leido` | Admin, vendedor |
-| GET | `/api/reportes/resumen` | Admin, vendedor |
+| GET | `/api/reportes/resumen?dias=7\|30\|90` (ventas, cartera, inventario y trazabilidad) | Admin, vendedor |
+| GET | `/api/reportes/trazabilidad?categoria=&q=&desde=&hasta=&pagina=` | Admin, vendedor |
 
 ### Mejoras: perfil, recuperación de contraseña, ofertas y cupones
 

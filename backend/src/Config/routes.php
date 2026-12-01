@@ -79,6 +79,7 @@ return static function (Router $router): void {
     $router->patch('/api/usuarios/{id}/activo', [UsuarioController::class, 'cambiarActivo'], $soloAdmin);
 
     $router->get('/api/reportes/resumen', [ReporteController::class, 'resumen'], $personal);
+    $router->get('/api/reportes/trazabilidad', [ReporteController::class, 'trazabilidad'], $personal);
 
     // ---------------- Mejoras: perfil, recuperación, cupones ----------------
     $router->put('/api/auth/perfil', [AuthController::class, 'actualizarPerfil'], $conSesion);

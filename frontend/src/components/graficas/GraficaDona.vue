@@ -36,6 +36,10 @@ const partes = computed(() => {
 })
 
 const enfocado = computed(() => partes.value.find((p) => p.clave === (activo.value ?? props.seleccionado)))
+/** Valor del centro: con textos largos la letra se achica para no tocar el anillo. */
+const textoCentro = computed(() => props.formato(enfocado.value ? enfocado.value.valor : total.value))
+const tamanoCentro = computed(() => (textoCentro.value.length > 9 ? 13 : 16))
+
 const apagado = (clave) => (props.seleccionado !== '' && props.seleccionado !== clave)
 
 function elegir(clave) {
@@ -68,7 +72,7 @@ function elegir(clave) {
             />
           </g>
           <text x="100" y="94" text-anchor="middle" class="centro-etiqueta">{{ enfocado ? enfocado.etiqueta : centro }}</text>
-          <text x="100" y="116" text-anchor="middle" class="centro-valor">{{ formato(enfocado ? enfocado.valor : total) }}</text>
+          <text x="100" y="116" text-anchor="middle" class="centro-valor" :font-size="tamanoCentro">{{ textoCentro }}</text>
         </svg>
   
         <ul class="leyenda">
@@ -127,7 +131,7 @@ circle.clicable {
 }
 
 .centro-valor {
-  font-size: 17px;
+  font-size: 16px; /* se reduce en textos largos (tamanoCentro) */
   font-weight: 700;
   fill: #1d2430;
 }

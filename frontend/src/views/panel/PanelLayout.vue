@@ -287,6 +287,25 @@ const SECCIONES = [
   color: var(--texto-secundario);
 }
 
+/* Al imprimir (Reportes › Imprimir o guardar PDF) solo sale el contenido del panel. */
+@media print {
+  .menu-principal,
+  .footer,
+  .panel-menu,
+  .carro {
+    display: none !important;
+  }
+
+  .panel {
+    display: block;
+    padding-top: 0;
+  }
+
+  .panel-tarjeta {
+    break-inside: avoid;
+  }
+}
+
 @media (max-width: 860px) {
   .panel {
     grid-template-columns: minmax(0, 1fr); /* minmax: el contenido ancho (tablas) no estira la página */
@@ -303,9 +322,41 @@ const SECCIONES = [
     padding: 16px 14px 24px;
   }
 
+  /* En celulares y tabletas el menú es una sola fila que se desliza de lado,
+     así no ocupa media pantalla antes del contenido. */
+  .panel-menu {
+    padding: 8px 10px;
+  }
+
+  .panel-rol {
+    padding-bottom: 6px;
+  }
+
   .panel-menu nav {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .panel-menu a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .panel-tarjeta {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .panel-contenido {
+    padding: 12px 10px 20px;
+  }
+
+  .panel-encabezado h2 {
+    font-size: 1.3rem;
   }
 }
 </style>

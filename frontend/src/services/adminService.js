@@ -48,7 +48,14 @@ export default {
   },
 
   // ---- Reportes ----
-  async resumen() {
-    return (await api.get('/reportes/resumen')).data
+  // ---- Reportes ----
+  /** Resumen por secciones; dias = periodo de ventas y trazabilidad (7, 30 o 90). */
+  async resumen(dias = 30) {
+    return (await api.get('/reportes/resumen', { params: { dias } })).data
+  },
+
+  /** Bitácora de trazabilidad paginada (categoria, q, desde, hasta, pagina). */
+  async trazabilidad(filtros = {}) {
+    return (await api.get('/reportes/trazabilidad', { params: limpiarFiltros(filtros) })).data
   },
 }

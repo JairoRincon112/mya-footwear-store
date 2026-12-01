@@ -2,7 +2,7 @@
 // Listado de pedidos para el personal, con filtros por estado, búsqueda y fechas.
 import MenuAcciones from '@/components/MenuAcciones.vue'
 import { onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import EstadoPedido from '@/components/EstadoPedido.vue'
 import PaginacionListado from '@/components/PaginacionListado.vue'
 import { useListadoPanel } from '@/composables/useListadoPanel'
@@ -10,9 +10,10 @@ import pedidoService from '@/services/pedidoService'
 import { ESTADOS_PEDIDO, formatearFecha, formatearPrecio } from '@/utils/formato'
 
 const router = useRouter()
+const route = useRoute()
 const { filtros, resultado, cargando, error, cargar, irAPagina } = useListadoPanel(
   (f) => pedidoService.listar(f),
-  { estado: '', desde: '', hasta: '' },
+  { estado: route.query.estado in ESTADOS_PEDIDO ? route.query.estado : '', desde: '', hasta: '' },
 )
 
 function abrirPedido(pedido) {

@@ -140,7 +140,8 @@ async function copiarCorreo() {
 
     <section class="cuerpo">
       <!-- Canales de contacto -->
-      <aside class="canales">
+      <aside class="canales" aria-labelledby="canales-titulo">
+        <p id="canales-titulo" class="canales-titulo">Otros canales de atención</p>
         <a class="canal" :href="`https://wa.me/${TELEFONO.replace(/\D/g, '')}`" target="_blank" rel="noopener">
           <span class="canal-icono whatsapp"><i class="fa-brands fa-whatsapp"></i></span>
           <span class="canal-texto"><strong>WhatsApp</strong>{{ TELEFONO }}</span>
@@ -348,17 +349,29 @@ async function copiarCorreo() {
   padding: 0 20px 56px;
 }
 
+/* La columna de canales mide lo mismo que el formulario: las cuatro tarjetas
+   se reparten la altura por igual y las redes quedan abajo, en su propia tarjeta. */
 .canales {
   display: grid;
-  align-content: start;
+  grid-template-rows: auto repeat(4, minmax(78px, 1fr)) auto;
   gap: 12px;
+}
+
+.canales-titulo {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .canal {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px;
+  gap: 16px;
+  min-width: 0;
+  padding: 14px 18px;
   color: #fff;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -386,9 +399,9 @@ a.canal:hover,
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  font-size: 1.15rem;
+  width: 50px;
+  height: 50px;
+  font-size: 1.2rem;
   color: #000;
   background: var(--naranja);
   border-radius: 14px;
@@ -403,6 +416,7 @@ a.canal:hover,
 .canal-texto {
   display: grid;
   flex: 1;
+  gap: 2px;
   min-width: 0;
   overflow-wrap: anywhere;
   font-size: 0.92rem;
@@ -448,12 +462,14 @@ a.canal:hover .flecha {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 10px;
-  padding-left: 4px;
+  padding: 12px 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
 }
 
 .redes span {
-  margin-right: 4px;
+  margin-right: auto;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -844,6 +860,19 @@ details a {
 
   .canales {
     order: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+  }
+
+  .canales-titulo,
+  .redes {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .canales {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
